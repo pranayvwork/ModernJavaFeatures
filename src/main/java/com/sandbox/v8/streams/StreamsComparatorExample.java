@@ -23,10 +23,10 @@ public class StreamsComparatorExample {
                 .collect(Collectors.toList());
         return sortedEmployees;
     }
-    public static List<Employee> sortEmployeesByLevel(){
-        //Sort the employee list by level
+    public static List<Employee> sortEmployeesByLevelDesc(){
+        //Sort the employee list by level descending order
         List<Employee> sortedEmployees = EmployeeDataBase.getAllEmployees().stream()
-                .sorted(Comparator.comparing(Employee::getEmployeeLevel))
+                .sorted(Comparator.comparing(Employee::getEmployeeLevel).reversed())
                 .collect(Collectors.toList());
         return sortedEmployees;
     }
@@ -44,8 +44,8 @@ public class StreamsComparatorExample {
         sortEmployeesByName().forEach(System.out::println);
         System.out.println("**********Employees sorted by salary.********");
         sortEmployeesBySalary().forEach(System.out::println);
-        System.out.println("**********Employees sorted by level.********");
-        sortEmployeesByLevel().forEach(System.out::println);
+        System.out.println("**********Employees sorted by level Desc.********");
+        sortEmployeesByLevelDesc().forEach(System.out::println);
         System.out.println("**********Employees sorted by department.********");
         sortEmployeesByDepartment().forEach(System.out::println);
     }
