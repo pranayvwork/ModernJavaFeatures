@@ -16,7 +16,37 @@ public class StreamsComparatorExample {
                 .collect(Collectors.toList());
         return sortedEmployeeNames;
     }
+    public static List<Employee> sortEmployeesBySalary(){
+        //Sort the employee list by salary
+        List<Employee> sortedEmployees = EmployeeDataBase.getAllEmployees().stream()
+                .sorted(Comparator.comparing(Employee::getSalary))
+                .collect(Collectors.toList());
+        return sortedEmployees;
+    }
+    public static List<Employee> sortEmployeesByLevel(){
+        //Sort the employee list by level
+        List<Employee> sortedEmployees = EmployeeDataBase.getAllEmployees().stream()
+                .sorted(Comparator.comparing(Employee::getEmployeeLevel))
+                .collect(Collectors.toList());
+        return sortedEmployees;
+    }
+
+    public static List<Employee> sortEmployeesByDepartment(){
+        //Sort the employee list by department
+        List<Employee> sortedEmployees = EmployeeDataBase.getAllEmployees().stream()
+                .sorted(Comparator.comparing(Employee::getDepartment))
+                .collect(Collectors.toList());
+        return sortedEmployees;
+    }
     public static void main(String[] args) {
-        System.out.println("sortEmployeesByName:" +sortEmployeesByName());
+        //System.out.println("sortEmployeesByName:" +sortEmployeesByName());
+        System.out.println("**********Employees sorted by name.********");
+        sortEmployeesByName().forEach(System.out::println);
+        System.out.println("**********Employees sorted by salary.********");
+        sortEmployeesBySalary().forEach(System.out::println);
+        System.out.println("**********Employees sorted by level.********");
+        sortEmployeesByLevel().forEach(System.out::println);
+        System.out.println("**********Employees sorted by department.********");
+        sortEmployeesByDepartment().forEach(System.out::println);
     }
 }
