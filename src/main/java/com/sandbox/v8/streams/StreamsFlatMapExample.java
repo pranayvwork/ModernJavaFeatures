@@ -11,6 +11,8 @@ public class StreamsFlatMapExample {
         List<String> employeeSkills = EmployeeDataBase.getAllEmployees().stream() //Stream<Employee>
                 .map(Employee::getSkills) // Stream<List<String>>
                 .flatMap(List::stream) //Stream<String>
+                .distinct() // unique skills only, no duplicacy
+                .sorted() //sort in natural order
                 .collect(Collectors.toList());
         return employeeSkills;
     }
