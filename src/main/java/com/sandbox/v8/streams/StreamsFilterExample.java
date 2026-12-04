@@ -18,6 +18,10 @@ public class StreamsFilterExample {
                 .map(Employee::getName)
                 .forEach(name -> System.out.println(name));
     }
+    /**
+     * TODO : Calculate Bonus and Salary Post Bonus
+     */
+
 
 
 }
